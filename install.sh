@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PLUGIN_SRC="${REPO_DIR}/plugin"
-PLUGIN_ID="leandro.system-health"
+PLUGIN_ID="lcs.system-health"
 DEST_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/plugins/${PLUGIN_ID}"
 CONFIG_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/system-health.json"
 
@@ -12,7 +12,7 @@ usage() {
 Install or update Omarchy System Health plugin.
 
 Usage:
-  ./install.sh          Install plugin files into ~/.config/omarchy/plugins/leandro.system-health
+  ./install.sh          Install plugin files into ~/.config/omarchy/plugins/lcs.system-health
   ./install.sh --help   Show this help message
 EOF
 }

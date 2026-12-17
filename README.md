@@ -49,7 +49,7 @@ cd omarchy-system-health
 Then add the widget to your Omarchy bar:
 
 ```bash
-omarchy bar put leandro.system-health --section right
+omarchy bar put lcs.system-health --section right
 ```
 
 > **Note:** Omarchy forbids symlinks inside `~/.config/omarchy/plugins/`, so re-run `./install.sh` whenever you update the repository.

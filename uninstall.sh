@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PLUGIN_ID="leandro.system-health"
+PLUGIN_ID="lcs.system-health"
 DEST_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/plugins/${PLUGIN_ID}"
 CONFIG_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/system-health.json"
 PURGE_CONFIG=false

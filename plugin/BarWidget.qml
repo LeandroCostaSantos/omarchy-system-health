@@ -9,7 +9,7 @@ import "Model.js" as Model
 
 BarWidget {
   id: root
-  moduleName: "leandro.system-health"
+  moduleName: "lcs.system-health"
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 

@@ -35,5 +35,5 @@ body:
     id: logs
     attributes:
       label: Relevant Output / Logs
-      description: Output from `python3 ~/.config/omarchy/plugins/leandro.system-health/scripts/collect.py` (redact any device serials if desired).
+      description: Output from `python3 ~/.config/omarchy/plugins/lcs.system-health/scripts/collect.py` (redact any device serials if desired).
       render: shell
