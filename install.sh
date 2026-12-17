@@ -57,5 +57,5 @@ if command -v omarchy >/dev/null 2>&1; then
   echo ""
   echo "Next steps:"
   echo "  Add widget to your bar:  omarchy bar put ${PLUGIN_ID} --section right"
-  echo "  Reload plugins (if needed): omarchy-shell shell reloadPlugins"
+  echo "  Restart shell if upgrading: omarchy restart shell"
 fi
