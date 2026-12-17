@@ -52,7 +52,7 @@ Then add the widget to your Omarchy bar:
 omarchy bar put leandro.system-health --section right
 ```
 
-> **Tip for contributors:** Run `./install.sh --link` instead to symlink the plugin directory so edits hot-reload automatically in `omarchy-shell`.
+> **Note:** Omarchy forbids symlinks inside `~/.config/omarchy/plugins/`, so re-run `./install.sh` whenever you update the repository.
 
 ### Uninstall
 

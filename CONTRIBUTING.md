@@ -9,9 +9,9 @@ Thank you for your interest in contributing! Whether you are fixing a bug, addin
    git clone https://github.com/<your-username>/omarchy-system-health.git
    cd omarchy-system-health
    ```
-2. Symlink the plugin into your Omarchy plugins directory so edits hot-reload:
+2. Install the plugin into your Omarchy plugins directory (re-run after edits; Omarchy forbids symlinks in plugin directories):
    ```bash
-   ./install.sh --link
+   ./install.sh
    ```
 3. Run the safety and logic test suite:
    ```bash

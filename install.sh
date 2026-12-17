@@ -6,25 +6,19 @@ PLUGIN_SRC="${REPO_DIR}/plugin"
 PLUGIN_ID="leandro.system-health"
 DEST_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/plugins/${PLUGIN_ID}"
 CONFIG_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/system-health.json"
-MODE="copy"
 
 usage() {
   cat <<'EOF'
-Install Omarchy System Health plugin.
+Install or update Omarchy System Health plugin.
 
 Usage:
-  ./install.sh          Copy plugin files into ~/.config/omarchy/plugins/leandro.system-health
-  ./install.sh --link   Symlink plugin directory (recommended for development)
+  ./install.sh          Install plugin files into ~/.config/omarchy/plugins/leandro.system-health
   ./install.sh --help   Show this help message
 EOF
 }
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --link)
-      MODE="link"
-      shift
-      ;;
     -h|--help)
       usage
       exit 0
@@ -43,15 +37,10 @@ if [[ -L "$DEST_DIR" || -e "$DEST_DIR" ]]; then
   rm -rf "$DEST_DIR"
 fi
 
-if [[ "$MODE" == "link" ]]; then
-  ln -s "$PLUGIN_SRC" "$DEST_DIR"
-  echo "Symlinked plugin -> $DEST_DIR"
-else
-  cp -R "$PLUGIN_SRC" "$DEST_DIR"
-  rm -rf "$DEST_DIR/scripts/__pycache__" "$DEST_DIR/tests/__pycache__"
-  chmod +x "$DEST_DIR"/scripts/*.py
-  echo "Installed plugin -> $DEST_DIR"
-fi
+cp -R "$PLUGIN_SRC" "$DEST_DIR"
+rm -rf "$DEST_DIR/scripts/__pycache__" "$DEST_DIR/tests/__pycache__"
+chmod +x "$DEST_DIR"/scripts/*.py
+echo "Installed plugin -> $DEST_DIR"
 
 if [[ ! -f "$CONFIG_FILE" ]]; then
   cp "${REPO_DIR}/config.example.json" "$CONFIG_FILE"
