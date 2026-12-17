@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Safety, Syntax & Secret Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python syntax
+        run: python3 -m py_compile plugin/scripts/*.py plugin/tests/*.py
+
+      - name: Validate JSON files
+        run: |
+          python3 -c '
+          import glob, json, sys
+          files = ["config.example.json", "plugin/manifest.json"] + sorted(glob.glob("plugin/i18n/*.json"))
+          for path in files:
+              with open(path, "r", encoding="utf-8") as f:
+                  json.load(f)
+              print(f"OK: {path}")
+          '
+
+      - name: Check shell script syntax
+        run: bash -n install.sh uninstall.sh
+
+      - name: Run safety & logic regression tests
+        run: python3 plugin/tests/test_safety.py
+
+      - name: Check for accidental secrets or hardcoded personal paths
+        run: |
+          if grep -rnE '(ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|/home/[a-zA-Z0-9._-]+/)' \
+            --exclude-dir=.git --exclude='ci.yml' .; then
+            echo "ERROR: Potential secret or hardcoded personal path detected!" >&2
+            exit 1
+          fi
+          echo "No secrets or hardcoded home paths found."
+
+      - name: Scan git history with Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,23 @@
+name: Feature Request
+description: Suggest a new hardware sensor, currency preset, translation, or enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem or Idea
+      description: Describe the feature you would like and why it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Share how you imagine this working in the bar widget, popup, or config.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Design Alignment
+      options:
+        - label: This feature can work locally without requiring cloud accounts or telemetry.

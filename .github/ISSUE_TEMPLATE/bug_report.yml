@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a bug or sensor/RGB issue in Omarchy System Health
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open System Health popup
+        2. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: System & Hardware Environment
+      description: Include CPU, GPU, cooling/RGB software versions (never share API keys, serial numbers, or personal data).
+      placeholder: |
+        - Omarchy version:
+        - CPU:
+        - GPU:
+        - OpenLinkHub / OpenRGB installed? (yes/no)
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Output / Logs
+      description: Output from `python3 ~/.config/omarchy/plugins/leandro.system-health/scripts/collect.py` (redact any device serials if desired).
+      render: shell

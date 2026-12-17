@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "leandro.system-health",
+  "name": "System Health",
+  "version": "1.0.0",
+  "author": "LeandroCostaSantos",
+  "description": "CPU, GPU, RAM, storage, Corsair cooling, configurable live energy cost, and RGB controls",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "System Health",
+    "description": "Monitor hardware health, Corsair cooling, live electricity cost, and RGB lighting",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

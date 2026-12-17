@@ -1,0 +1,10 @@
+{
+  "tariffName": "Standard Electricity",
+  "currencyCode": "USD",
+  "currencySymbol": "$",
+  "currencySubunit": "¢",
+  "unitRate": 0.16,
+  "standingChargePerDay": 0.0,
+  "baseSystemWatts": 35.0,
+  "psuEfficiency": 0.90
+}
