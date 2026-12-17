@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore QML i18n translation keys (e.g. label.perMonth247)"
+regexes = [
+  '''"label\.[a-zA-Z0-9]+"''',
+]

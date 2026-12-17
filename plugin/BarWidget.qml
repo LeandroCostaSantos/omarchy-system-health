@@ -1091,15 +1091,15 @@ BarWidget {
             Repeater {
               model: [
                 {
-                  titleKey: "label.perDay24",
+                  labelId: "label.perDay24",
                   value: root.fmtMoney(root.energyData.costDay24h || 0, 1)
                 },
                 {
-                  titleKey: "label.perWeek247",
+                  labelId: "label.perWeek247",
                   value: root.fmtMoney(root.energyData.costWeek247 || 0, 1)
                 },
                 {
-                  titleKey: "label.perMonth247",
+                  labelId: "label.perMonth247",
                   value: root.fmtMoney(root.energyData.costMonth247 || 0, 1)
                 }
               ]
@@ -1119,7 +1119,7 @@ BarWidget {
 
                   PlainText {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: strings.t(modelData.titleKey)
+                    text: strings.t(modelData.labelId)
                     font.pixelSize: Style.font.caption
                     color: Commons.Color.muted
                   }
